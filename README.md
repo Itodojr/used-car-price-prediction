@@ -105,22 +105,44 @@ The model is based on the supplied used-car listing data and estimates advertise
 - pandas documentation: https://pandas.pydata.org/docs/
 - Dataset: Aditya Desai, 100,000 UK Used Car Data set, Kaggle: https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes
 
-## Downloading the Trained Model
+### Loading the Model and Making a Prediction
 
-A trained Random Forest model is available for download from the project's GitHub Release.
+First, download `car_price_model.joblib` from the [GitHub Release](https://github.com/ltodojr/used-car-price-prediction/releases/tag/v1.0.0) and place it in your working directory.
 
-**Release:** [Trained Used Car Price Prediction Model – v1.0.0](https://github.com/ltodojr/used-car-price-prediction/releases/tag/v1.0.0)
+Install the required libraries:
 
-**Model file:** `car_price_model.joblib`
+```bash
+pip install -r requirements.txt
+```
 
-The saved model includes the fitted preprocessing steps and can be loaded to make used-car price predictions without retraining.
-
-To load the model in Python:
+Load the saved model and make a prediction:
 
 ```python
 import joblib
+import pandas as pd
 
+# Load the trained model
 model = joblib.load("car_price_model.joblib")
+
+# Enter the details of a car
+car = pd.DataFrame([{
+    "model": "3 Series",
+    "year": 2018,
+    "transmission": "Automatic",
+    "mileage": 45000,
+    "fuelType": "Petrol",
+    "tax": 150,
+    "mpg": 55.4,
+    "engineSize": 2.0,
+    "manufacturer": "BMW"
+}])
+
+# Predict the used-car price
+predicted_price = model.predict(car)
+
+print(f"Estimated car price: £{predicted_price[0]:,.2f}")
 ```
 
-The model requires compatible versions of the Python libraries listed in `requirements.txt`.
+The example values are illustrative. Replace them with the characteristics of the car you want to evaluate.
+
+The saved pipeline automatically applies the fitted preprocessing steps before prediction. **There is no need to retrain the model.**
