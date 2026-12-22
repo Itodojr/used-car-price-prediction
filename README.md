@@ -104,3 +104,23 @@ The model is based on the supplied used-car listing data and estimates advertise
 - scikit-learn documentation: https://scikit-learn.org/stable/
 - pandas documentation: https://pandas.pydata.org/docs/
 - Dataset: Aditya Desai, 100,000 UK Used Car Data set, Kaggle: https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes
+
+## Downloading the Trained Model
+
+A trained Random Forest model is available for download from the project's GitHub Release.
+
+**Release:** [Trained Used Car Price Prediction Model – v1.0.0](https://github.com/ltodojr/used-car-price-prediction/releases/tag/v1.0.0)
+
+**Model file:** `car_price_model.joblib`
+
+The saved model includes the fitted preprocessing steps and can be loaded to make used-car price predictions without retraining.
+
+To load the model in Python:
+
+```python
+import joblib
+
+model = joblib.load("car_price_model.joblib")
+```
+
+The model requires compatible versions of the Python libraries listed in `requirements.txt`.
